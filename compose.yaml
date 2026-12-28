@@ -1,0 +1,73 @@
+x-kvgo: &kvgo
+  build:
+    context: .
+    dockerfile: deploy/kvgo.Dockerfile
+  environment:
+    KVGO_SEEDS_FILE: /config/seeds.json
+    KVGO_DATA_DIR: /data
+    KVGO_ALLOW_INSECURE_NETWORK: "1"
+  volumes:
+    - ./deploy/seeds.json:/config/seeds.json:ro
+  restart: unless-stopped
+
+services:
+  node1:
+    <<: *kvgo
+    hostname: node1
+    environment:
+      NODE_ID: node1
+      KVGO_SEEDS_FILE: /config/seeds.json
+      KVGO_DATA_DIR: /data
+      KVGO_ALLOW_INSECURE_NETWORK: "1"
+    volumes:
+      - ./deploy/seeds.json:/config/seeds.json:ro
+      - node1-data:/data
+    ports:
+      - "8080:8080"
+
+  node2:
+    <<: *kvgo
+    hostname: node2
+    environment:
+      NODE_ID: node2
+      KVGO_SEEDS_FILE: /config/seeds.json
+      KVGO_DATA_DIR: /data
+      KVGO_ALLOW_INSECURE_NETWORK: "1"
+    volumes:
+      - ./deploy/seeds.json:/config/seeds.json:ro
+      - node2-data:/data
+    ports:
+      - "8081:8080"
+
+  node3:
+    <<: *kvgo
+    hostname: node3
+    environment:
+      NODE_ID: node3
+      KVGO_SEEDS_FILE: /config/seeds.json
+      KVGO_DATA_DIR: /data
+      KVGO_ALLOW_INSECURE_NETWORK: "1"
+    volumes:
+      - ./deploy/seeds.json:/config/seeds.json:ro
+      - node3-data:/data
+    ports:
+      - "8082:8080"
+
+  flaggo:
+    build: .
+    environment:
+      FLAGGO_ADDR: 0.0.0.0:8090
+      FLAGGO_ADMIN_TOKEN: change-me
+      KVGO_ENDPOINTS: http://node1:8080,http://node2:8080,http://node3:8080
+    depends_on:
+      - node1
+      - node2
+      - node3
+    ports:
+      - "8090:8090"
+    restart: unless-stopped
+
+volumes:
+  node1-data:
+  node2-data:
+  node3-data:

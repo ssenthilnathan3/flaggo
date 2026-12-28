@@ -1,0 +1,7 @@
+{
+  "seeds": [
+    {"id":"node1","host":"node1","port":8080,"grpc":50051},
+    {"id":"node2","host":"node2","port":8080,"grpc":50051},
+    {"id":"node3","host":"node3","port":8080,"grpc":50051}
+  ]
+}
