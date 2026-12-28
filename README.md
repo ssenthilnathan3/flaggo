@@ -93,6 +93,18 @@ flaggo:shop:production
 
 Flaggo serializes local admin mutations and caches successfully committed documents. KVGo owns consensus, replication, WAL durability, snapshots, and recovery.
 
+## Generate a large dataset
+
+With KVGo running locally, generate 10,000 flags across 10 projects and four environments:
+
+```sh
+go run ./cmd/seed -projects 10 -environments 4 -flags 250
+```
+
+Generated projects are named `scale-01` through `scale-10`. The first four environments are `development`, `staging`, `production`, and `canary`. Use `-prefix`, `-workers`, and the count flags to customize the dataset.
+
+The generator writes one complete document per environment, so the default dataset requires only 40 Raft commits rather than 10,000 individual writes.
+
 ## Development
 
 ```sh
