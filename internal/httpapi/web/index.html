@@ -7,53 +7,59 @@
   <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
-  <header>
-    <div>
-      <span class="eyebrow">Distributed feature flags</span>
-      <h1>Flaggo</h1>
-      <p>Small, deterministic feature flags backed by KVGo.</p>
-    </div>
-    <div id="status" class="status">Disconnected</div>
-  </header>
-
   <main>
-    <section class="panel connection">
-      <label>Project<input id="project" value="demo" autocomplete="off"></label>
-      <label>Environment<input id="environment" value="development" autocomplete="off"></label>
-      <label>Admin token<input id="token" type="password" placeholder="Optional"></label>
-      <button id="load" class="primary">Load environment</button>
+    <header>
+      <h1>Flaggo</h1>
+      <span id="status">Not connected</span>
+    </header>
+
+    <section>
+      <h2>Environment</h2>
+      <div class="fields environment-fields">
+        <label>Project<input id="project" value="demo" autocomplete="off"></label>
+        <label>Environment<input id="environment" value="development" autocomplete="off"></label>
+        <label>Admin token<input id="token" type="password" placeholder="Optional"></label>
+        <button id="load">Load</button>
+      </div>
     </section>
 
-    <section class="panel editor">
-      <div class="section-heading">
-        <div><span class="eyebrow">Create or update</span><h2>Flag definition</h2></div>
+    <section>
+      <div class="section-title">
+        <h2>Flags</h2>
         <span id="version">Version 0</span>
       </div>
-      <form id="flag-form">
-        <label>Flag key<input id="flag-key" required placeholder="new-checkout" pattern="[A-Za-z0-9][A-Za-z0-9._-]{0,63}"></label>
-        <label>Description<input id="description" placeholder="What does this control?"></label>
-        <label class="toggle-row"><input id="enabled" type="checkbox"><span>Enabled</span></label>
-        <label>Rollout <output id="rollout-value">100%</output><input id="rollout" type="range" min="0" max="100" value="100"></label>
-        <button class="primary" type="submit">Save flag</button>
-      </form>
+      <div id="message" class="message" hidden></div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Flag</th><th>Status</th><th>Rollout</th><th></th></tr></thead>
+          <tbody id="flags"><tr><td colspan="4" class="empty">Load an environment to begin.</td></tr></tbody>
+        </table>
+      </div>
     </section>
 
-    <section class="panel">
-      <div class="section-heading">
-        <div><span class="eyebrow">Current configuration</span><h2>Flags</h2></div>
-        <button id="refresh" class="quiet">Refresh</button>
-      </div>
-      <div id="message" class="message" hidden></div>
-      <div id="flags" class="flags empty">Load an environment to begin.</div>
+    <section>
+      <h2>Add or update a flag</h2>
+      <form id="flag-form">
+        <div class="fields flag-fields">
+          <label>Key<input id="flag-key" required placeholder="new-checkout" pattern="[A-Za-z0-9][A-Za-z0-9._-]{0,63}"></label>
+          <label>Description<input id="description" placeholder="Optional"></label>
+          <label>Rollout (%)<input id="rollout" type="number" min="0" max="100" value="100"></label>
+        </div>
+        <div class="form-actions">
+          <label class="checkbox"><input id="enabled" type="checkbox"> Enabled</label>
+          <button type="submit">Save flag</button>
+        </div>
+      </form>
     </section>
   </main>
 
   <template id="flag-template">
-    <article class="flag-card">
-      <div class="flag-copy"><h3></h3><p></p></div>
-      <div class="flag-meta"><span class="pill state"></span><span class="pill rollout"></span></div>
-      <div class="flag-actions"><button class="quiet edit">Edit</button><button class="danger delete">Delete</button></div>
-    </article>
+    <tr>
+      <td><strong></strong><small></small></td>
+      <td class="state"></td>
+      <td class="rollout"></td>
+      <td class="actions"><button class="secondary edit">Edit</button><button class="danger delete">Delete</button></td>
+    </tr>
   </template>
   <script src="/app.js" defer></script>
 </body>
